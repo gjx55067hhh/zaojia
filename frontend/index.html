@@ -1,0 +1,87 @@
+<meta charset="UTF-8">
+<title>造价询价查询工具</title>
+<link rel="stylesheet" href="vendor/tabler/css/tabler.min.css">
+<link rel="stylesheet" href="css/app.css">
+
+<body class="border-top-wide border-primary d-flex flex-column">
+  <div class="page">
+    <header class="navbar navbar-expand-md navbar-light d-print-none">
+      <div class="container-xl">
+        <h1 class="navbar-brand navbar-brand-autodark">
+          <a href="index.html">造价询价查询工具</a>
+        </h1>
+        <div class="navbar-nav flex-row order-md-last">
+          <div class="nav-item">
+            <a href="import.html" class="btn btn-primary">数据导入 / 历史批次</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-wrapper">
+      <div class="page-header d-print-none">
+        <div class="container-xl">
+          <div class="row g-2 align-items-center">
+            <div class="col">
+              <h2 class="page-title">材料价格 &amp; 人工费查询</h2>
+              <div class="text-secondary mt-1">按地区统一查询,数据均来自该地区最新一批导入记录,不跨来源混合</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <div class="container-xl">
+
+          <div class="card mb-3">
+            <div class="card-body">
+              <div class="row g-2 align-items-end">
+                <div class="col-md-3">
+                  <label class="form-label">地区</label>
+                  <select id="regionSelect" class="form-select"></select>
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label">类别 / 工种 关键字</label>
+                  <input id="categoryInput" type="text" class="form-control" placeholder="如: 钢材 / 砌筑工">
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label">名称关键字</label>
+                  <input id="keywordInput" type="text" class="form-control" placeholder="如: 螺纹钢">
+                </div>
+                <div class="col-md-3">
+                  <button id="searchBtn" class="btn btn-primary w-100">查询</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ul class="nav nav-tabs mb-3" id="tabNav">
+            <li class="nav-item">
+              <button type="button" class="nav-link active" data-tab="materials">材料价格</button>
+            </li>
+            <li class="nav-item">
+              <button type="button" class="nav-link" data-tab="labor">人工费 / 工日单价</button>
+            </li>
+          </ul>
+
+          <div id="sourceBanner" class="alert alert-info d-none"></div>
+          <div id="emptyState" class="alert alert-warning d-none"></div>
+
+          <div class="card">
+            <div class="table-responsive">
+              <table class="table table-vcenter card-table">
+                <thead id="tableHead"></thead>
+                <tbody id="tableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/tabler/js/tabler.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/query.js"></script>
+</body>
